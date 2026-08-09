@@ -7,7 +7,12 @@ const { ExpressPeerServer } = require('peer');
 const app = express();
 const server = http.createServer(app);
 app.use(express.json());
-
+app.use(function(req,res,next){
+  res.header('Access-Control-Allow-Origin','*');
+  res.header('Access-Control-Allow-Headers','*');
+  if(req.method==='OPTIONS') return res.sendStatus(204);
+  next();
+});
 const peerServer = ExpressPeerServer(server);
 app.use('/peerjs', peerServer);
 
